@@ -1,7 +1,7 @@
 ---
 type: concept
 created: 2026-07-10
-updated: 2026-07-10
+updated: 2026-08-13
 tags: [核心思想, llm-wiki, skill, evaluation]
 related: [product-roadmap, system-architecture]
 source_file: docs/references/AI研发自动化：Wiki知识库+技能包.md
@@ -32,11 +32,11 @@ status: stable
 - L2 Wiki → `vault/wiki/`（已审阅的合成知识）
 - L3 Schema → `vault/schema/`（wiki-page-template、ask-answer-rules 等）
 - SKILL 包 → `vault/skills/<skill_id>/`（SKILL.md + contract.json + references/templates）
-- Query 操作 → `_search_wiki_for_context()`，stage action 执行时从 wiki 检索注入 prompt
-- write-time 合成 → ingest-source skill + compile_worker + review_items 审阅流程
+- Query 操作 → 主题简报与 Context Pack 装配：`/api/knowledge/search` 检索主题，K3 任务上下文装配生成 Context Pack 或 Knowledge Gap
+- write-time 合成 → ingest-source skill + Review-first 提案（`/api/knowledge/reviews` 人工复核）
 
 ## 核心设计原则
 
-- AI 不能直接写 wiki，所有编译和 writeback 结果先进入 review_items，只有 owner 接受后才落入 wiki/
+- AI 不能直接写 wiki，所有编译和 writeback 结果先成为 Review-first 提案，只有 owner 接受后才落入 wiki/
 - 知识在 write-time 合成（wiki），query-time 直接读结论
-- Skill 的 hard gate 在 stage action 执行前校验，失败抛 409 阻塞执行
+- Skill 的 hard gate 在 tech-solution 写入前校验（frontmatter 与来源回链），失败阻塞写入

@@ -1,8 +1,8 @@
 ---
 type: concept
 created: 2026-07-10
-updated: 2026-07-10
-tags: [技术决策, 约束, 门禁]
+updated: 2026-08-13
+tags: [技术决策, 约束, 门禁, 评测闭环, 派生索引, MCP]
 related: [system-architecture]
 source_file: docs/architecture/技术决策.md
 status: stable
@@ -10,42 +10,43 @@ status: stable
 
 # 技术决策与约束
 
+> 本文为 2026-08-13 毕设对齐修订版。
+
 ## 仓库与前端
 
 - 单仓库（`web/` + `server/` + `infra/`），当前是单人私有部署模型
 - 前端用 Next.js App Router，同源 API 代理（rewrites `/api/**` -> 后端）
 - 路由固定工作区在 `/app`，`/` 直接重定向到 `/app`，无公开阅读面
 
-## 认证与数据边界
+## 数据真相边界
 
-- 无登录认证，单实例、默认 workspace（slug: `inkdesk`）
-- API 通过 Next.js 同源代理无 CORS
-- 数据真相边界：`raw/` 和 `wiki/` 的 Markdown 是长期真相，PostgreSQL 只存索引/关系/队列/问答记录，DB 缺失时允许从 vault frontmatter 回补
+- Vault Markdown（`raw/` 和 `wiki/`）是长期真相
+- SQLite 仅存知识健康与任务投影（`server/.data/`），可随时从 Vault 文件重建
+- 不引入 PostgreSQL 业务库；语义/向量索引（CS 线规划中）是可重建派生索引，不构成第二真相源
 
 ## 写入策略（关键门禁）
 
-**AI 不能直接写 wiki**，所有编译和 writeback 结果先进入 `review_items`，只有 owner 接受后才落入 `wiki/`。明确拆开"AI 提议"与"正式知识"。
+AI 不能直接写 wiki：所有编译和 writeback 结果先成为 Review-first 提案，只有 owner 接受后才落入 `wiki/`。明确拆开「AI 提议」与「正式知识」。
 
-## Context Ask 策略
+## 知识搜索策略
 
-默认 `wiki first, raw second`；`vault_plus_web` 只在 owner 显式选择时启用；外部网页证据不自动进 vault，必须通过 writeback 流程。
+默认 `wiki first, raw second`；外部网页证据不自动进 vault，必须通过 Review-first 流程。
 
-## LangGraph 编排边界
+## 自研 DAG 引擎与 Claude 只读 Executor
 
-LangGraph 负责知识层有状态编排（ingest 管线、Context Ask 多阶段检索、Wiki Health 扫描、Skill gate 状态机），**不负责代码生成/文件读写/命令执行**，coding/test/debugging 委托外部 Agent。
+- DAG 引擎为纯内存 Kahn/BFS 调度，SSE 流式结果，不依赖任务表或数据库
+- Claude 只读 Executor 使用 safe mode，禁用 CLAUDE.md / Skills / Hooks / Plugins / MCP / Commands
+- PreToolUse Policy 独立于用户权限设置执行，防止 allow 规则绕过 Harness
 
-## Claude Agent SDK 集成约束
+## 新增决策（2026-08-13 毕设对齐）
 
-- 使用 `claude-agent-sdk` 包（非 CLI subprocess），通过 stream-json 协议通信
-- `setting_sources=[]` 禁用 CLAUDE.md / skills / 用户 settings
-- `permission_mode="bypassPermissions"` 自动批准工具调用（非交互模式）
-- `sandbox={"enabled": False}` + `enable_file_checkpointing=False`
-- 加载 MCP servers（filesystem, memory, everything, sequential-thinking）
-- 禁用 EnterWorktree/ExitWorktree 工具，强制直接写 cwd
-- 配置 `max_turns`, `max_budget_usd`, `asyncio timeout` 控制执行
+- 语义/向量索引是可重建派生索引；存储选型为实现期决策（pgvector / sqlite-vec / FAISS，倾向 sqlite-vec）
+- 检索质量评测闭环先于对外宣称检索能力：bare vs assembled 对照实验是上线门禁
+- MCP 定位为基础设施兼容层（P1 可选交付），不构成产品卖点
 
 ## 当前明确不做
 
 - 公开文章系统
-- plans/search/settings 主路径
+- plans / search / settings 主路径
 - 多租户/多人协作
+- 代码生成与自动修复（Codex 执行器当前明确返回 `EXECUTOR_NOT_AVAILABLE`）
