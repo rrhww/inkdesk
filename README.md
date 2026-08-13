@@ -1,6 +1,6 @@
 # Inkdesk
 
-Inkdesk 是一个面向研发人员的**知识上下文与执行工作台**（Knowledge Context Runtime），本地优先、Vault-first：先编译带来源、带不确定性的主题知识上下文，再组织可执行任务，逐步接入 Agent 执行与人工门禁。它以主题知识看板为主入口，同时提供可搜索、可缩放的研发知识图谱。
+Inkdesk 是**面向 Coding Agent 的代码仓库知识中心**：本地优先的 Knowledge Context Runtime，把仓库知识编译成带来源的主题上下文，按任务预算装配 Context Pack，并以内置评测闭环持续验证检索与组装质量。它以主题知识看板为主入口，同时提供可搜索、可缩放的研发知识图谱。本项目同时是本科毕业设计《面向 Coding Agent 的代码仓库知识中心》的实现载体。
 
 ## 当前能力
 
@@ -13,6 +13,7 @@ Inkdesk 是一个面向研发人员的**知识上下文与执行工作台**（Kn
 - **技术方案 Skill**：从 Markdown PRD 并发完成需求、知识库、代码仓和安全分析，生成合规方案并原子写入 Vault。
 - **Harness 审计**：确定性采集仓库证据，三路只读 Specialist 并发分析，由 Lead 冻结五维评分和 Findings。
 - **持久 Run**：JSONL 事件、Evidence、Findings 与报告可在服务重启后继续读取。
+- **代码结构解析与语义检索**（规划中）：AST/类/方法/调用关系与向量索引定位为可重建派生索引，见 [08-13 方向修订](docs/superpowers/plans/2026-08-13-inkdesk-thesis-aligned-direction-revision.md)。
 
 ## 架构
 
@@ -149,6 +150,8 @@ npm run e2e
 v0.2.0 保留 Observer、Indexer 和 `tech-solution` 闭环，交付首个 Inkdesk-native
 Harness、Claude 只读 Executor、Better Harness 审计与 Run Inspector；本分支在此之上
 叠加知识健康与任务工作流（K1-K3）与 K0「Knowledge Context-first」方向修订。
+2026-08-13 起叠加毕设对齐修订：贡献点三层（工程载体层 / 上下文组装+评测闭环 /
+知识沉淀与约束记忆）与 CS 并行技术线（见 08-13 方向修订）。
 Codex Adapter、Finding 修复、代码生成、隔离工作树与人工审批进入下一迭代。
 
 ## 仓库结构
@@ -163,6 +166,7 @@ docs/      设计、决策与历史交付资料
 ## 文档
 
 - [产品愿景](docs/product/产品愿景.md) · [产品定位与形态](docs/product/产品定位与形态.md) · [产品路线图](docs/product/产品路线图.md)
+- [毕设对齐方向修订（08-13）](docs/superpowers/plans/2026-08-13-inkdesk-thesis-aligned-direction-revision.md) · [课题建议书修订说明](docs/thesis/2026-08-13-课题建议书修订说明.md)
 - [K0 长期路线图](docs/superpowers/plans/2026-08-04-inkdesk-codex-integrated-long-term-roadmap.md)
 - [领域模型](docs/architecture/领域模型.md)
 - [文档索引](docs/文档索引.md)
