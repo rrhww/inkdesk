@@ -2,6 +2,7 @@
 type: concept
 created: 2026-07-10
 updated: 2026-08-13
+summary: K0-K5 产品阶段与 CS 并行技术线：K1 知识看板、K2 知识健康、K3 任务装配已实现，CS 线（代码结构知识层）未启动，K4/K5 规划中
 tags: [产品规划, 路线图, K0-K5, CS线, 毕设]
 related: [ai-rd-automation-llm-wiki, system-architecture]
 source_file: docs/product/产品路线图.md
@@ -11,6 +12,23 @@ status: stable
 # 产品路线图与阶段规划
 
 > 本文为 2026-08-13 毕设对齐修订版。主归属：08-13 方向修订与 08-04 长期路线图。
+
+## 当前理解
+
+- 产品按 K0-K5 演进：知识内容先成熟、需求执行后扩展
+- 毕设对齐后新增 CS 并行技术线（代码结构知识层），与 K 线互不阻塞
+- 当前进度：K1 主题知识看板、K2 知识健康、K3 任务收件箱 + Context Pack 装配已实现
+
+## 关键决策
+
+- CS 线是论文交付线，不改变 K 线门禁顺序
+- CS2 上线前 CS3 评测集定义必须冻结
+- 向量存储选型为实现期决策（pgvector / sqlite-vec / FAISS，倾向 sqlite-vec）
+
+## 未解问题
+
+- CS0 选型尚未启动，embedding 模型与向量库未定
+- K4 / K5 是否在毕设答辩前启动取决于时间盒
 
 ## 主开发顺序（K 线）
 
