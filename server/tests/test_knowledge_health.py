@@ -95,3 +95,23 @@ def test_signal_action_uses_optimistic_lock(temp_app_env: Path, tmp_path: Path, 
         )
     assert response.status_code == 409
     assert response.json()["code"] == "VERSION_CONFLICT"
+
+
+def test_reconcile_removes_signals_when_their_topic_is_deleted(
+    temp_app_env: Path, tmp_path: Path, monkeypatch
+) -> None:
+    _, topic_path, _ = _health_client(temp_app_env, tmp_path, monkeypatch)
+
+    from inkdesk_server.core.config import get_settings
+    from inkdesk_server.graph_index import GraphIndexRuntime
+    from inkdesk_server.knowledge_health import KnowledgeHealthRuntime
+
+    graph_runtime = GraphIndexRuntime(get_settings())
+    health_runtime = KnowledgeHealthRuntime(graph_runtime)
+    health_runtime.reconcile(graph_runtime.refresh("test-initial"))
+    assert health_runtime.list_signals(signal_type="unsupported")
+
+    topic_path.unlink()
+    health_runtime.reconcile(graph_runtime.refresh("test-topic-deleted"))
+
+    assert health_runtime.list_signals(signal_type="unsupported") == []

@@ -53,4 +53,3 @@ description: Inkdesk 唯一宽入口——根据用户意图路由到正确的�
 ## 下游衔接
 
 - → 知识管理链：ingest-source / answer-from-wiki / deposit-answer / patch-wiki-page / run-wiki-health / extract-insight
-- → 研发自动化链：tech-solution / tech-review / coding / test-prep / test-fix / problem-solve

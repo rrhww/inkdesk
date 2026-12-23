@@ -70,6 +70,37 @@ def test_directory_scanner_builds_file_backed_graph(
         )
 
 
+def test_directory_scanner_skips_local_tooling_directories(
+    temp_app_env: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo_root = tmp_path / "repo"
+    repo_root.mkdir()
+    (repo_root / "examples").mkdir()
+    (repo_root / "examples" / "guide.md").write_text("# Project Guide\n", encoding="utf-8")
+    ignored_directories = (
+        ".claude",
+        ".dev-vault",
+        ".local",
+        ".playwright-cli",
+        ".playwright-mcp",
+        ".qoder",
+        ".superpowers",
+        ".workbuddy",
+        "inkdesk-traework-redesign",
+    )
+    for directory in ignored_directories:
+        local_directory = repo_root / directory
+        local_directory.mkdir()
+        (local_directory / "private-copy.md").write_text("# Local Copy\n", encoding="utf-8")
+
+    monkeypatch.setenv("INKDESK_REPO_ROOT", str(repo_root))
+    get_settings.cache_clear()
+
+    snapshot = DirectoryScanner(get_settings()).scan()
+
+    assert {node.path for node in snapshot.nodes if node.source == "repo"} == {"examples/guide.md"}
+
+
 def test_graph_api_filters_vault_nodes_and_reads_snapshot_documents(temp_app_env: Path) -> None:
     from inkdesk_server.main import create_app
 

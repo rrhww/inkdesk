@@ -174,6 +174,12 @@ class KnowledgeHealthRuntime:
             if seen_claims:
                 placeholders = ",".join("?" for _ in seen_claims)
                 connection.execute(f"DELETE FROM knowledge_claims WHERE id NOT IN ({placeholders})", tuple(seen_claims))
+            else:
+                connection.execute("DELETE FROM knowledge_claims")
+            for row in connection.execute("SELECT id,topic_id,type,fingerprint FROM knowledge_signals"):
+                identity = (row["topic_id"], row["type"], row["fingerprint"])
+                if identity not in seen_signals:
+                    connection.execute("DELETE FROM knowledge_signals WHERE id=?", (row["id"],))
 
     @staticmethod
     def _is_topic(node: GraphNode) -> bool:

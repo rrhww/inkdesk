@@ -41,4 +41,4 @@ description: 单一宽入口，根据用户意图路由到正确的领域 Skill�
 ## 输出验证与下游衔接
 
 - 输出：目标 Skill id + 进入条件
-- 下游：由用户或 Harness 启动对应的领域 Skill
+- 下游：由用户启动对应的领域 Skill

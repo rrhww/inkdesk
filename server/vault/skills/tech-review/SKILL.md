@@ -10,7 +10,7 @@ description: 结构化审查技术方案——检查边界、风险、依赖、�
 对技术方案执行结构化审查，确保方案在进入 coding 前通过关键质量门禁：
 
 - **做**：逐项检查边界/风险/依赖/测试/可行性，输出带 evidence 的 review report
-- **不做**：判断方案是否符合业务需求（那是 human review 的职责）；修改方案内容（返回给 tech-solution 修正）
+- **不做**：判断方案是否符合业务需求（那是 human review 的职责）；修改方案内容
 
 ## Hard Gates
 
@@ -52,4 +52,4 @@ description: 结构化审查技术方案——检查边界、风险、依赖、�
 ## 下游衔接
 
 - → [coding]：review PASSED 后，用户确认进入 coding
-- → [tech-solution]：review 需要修正时返回
+- → 人工修订设计方案

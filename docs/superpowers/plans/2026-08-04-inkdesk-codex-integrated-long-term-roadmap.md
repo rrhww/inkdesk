@@ -35,7 +35,7 @@ dashi 证明了 Codex 内全工作区任务板、密集卡片、过滤、详情�
 | dashi 能力 | Inkdesk 采用方式 | 时机 |
 | --- | --- | --- |
 | 密集任务卡、状态列、筛选、详情 | 用于研发任务执行工作面 | K4 |
-| 任务绑定原生对话 | 绑定 Task/DevRun 和 Context Pack | K5 |
+| 任务绑定原生对话 | 绑定 Task 与 Context Pack | K5 |
 | 全工作区 iframe 与恢复机制 | 作为独立 Host Adapter | K5 |
 | Skill/CLI 和 `codex exec --json` | 调用同一应用服务和 Executor Adapter | K5 |
 | 自动认领、额度和通用 Workflow | 只在评测、安全和真实负载支持时建设 | K5 之后 |
@@ -158,7 +158,7 @@ contextStatus = pending | searching | ready | gap | failed
 - 来源、上下文、优先级、风险、负责人和下一步动作；
 - 知识、需求、代码、证据和执行记录互链；
 - 人工 Review 与完成门禁；
-- DevRun 作为任务的执行记录，而不是产品首页的唯一对象。
+- 任务状态和 Context Pack 由任务收件箱管理。
 
 退出门禁：
 
@@ -189,12 +189,7 @@ contextStatus = pending | searching | ready | gap | failed
 - Codex/DOM/CDP 失效时独立 Web 完整可用；
 - 正式知识和最终完成仍需人工决定。
 
-### L1：Evaluation 与可靠 Harness
-
-目标：用真实证据判断哪些执行能力可以复用或提高自治度。
-
-主要能力：Durable Attempt、Artifact/Evidence、Golden Tasks、Context/Skill 对照、固定 Playbook、权限和回滚。未通过评测的能力不能自动晋级。
-
+### L1：Evaluation 与检索评测\n\n以固定任务集和可复现评测脚本验证知识检索及 Context Pack 装配质量。
 ### L2：团队与云控制面
 
 目标：在本地代码和 Secret 不上传云端的前提下，共享任务、知识、评测和审阅。只有本地单用户闭环形成真实高频价值后才启动。
@@ -211,7 +206,6 @@ Knowledge Board
   -> Multi-source Task + Context Assembly
   -> R&D Task Board
   -> Codex Host / Executor
-  -> Evaluation / Fixed Harness
   -> Team / Cloud
   -> Outcome / Replay / Multi-executor
 ```
@@ -222,18 +216,10 @@ Knowledge Board
 - 证据边界未稳定，不开放 Agent 直接写正式知识；
 - Context Pack/Knowledge Gap 未稳定，不推进自动执行；
 - 任务高频路径未验证，不把 CDP 嵌入写成核心产品承诺；
-- 固定 Playbook 未证明价值，不建设通用 Workflow 画布或 Dynamic Harness；
 - 单人本地价值未成立，不建设团队云控制面。
 
 ## 6. 当前技术资产如何处理
 
-已完成的 Windows/CDP Spike、SQLite Dev Run、CLI/Skill 和 `/app/runs` 不删除：
-
-- CDP 兼容性报告和 Host Adapter ADR 作为 K5 基线；
-- Dev Run 数据模型作为 K3-K4 候选基础，按新 Task/Context 边界演进；
-- `/app/runs` 暂不替代 `/app/wiki` 主入口；
-- 独立 Web 保持可用；
-- 后续实现不得覆盖或批量恢复已有删除代码。
 
 ## 7. 衡量指标
 

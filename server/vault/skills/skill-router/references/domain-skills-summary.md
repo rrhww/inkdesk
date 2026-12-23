@@ -36,10 +36,6 @@ skill-router 匹配领域 Skill 时的参考摘要。每个 Skill 概述其触�
 
 ## 研发自动化链
 
-### tech-solution
-- **触发**：有明确需求且 KB 已就绪
-- **不触发**：无明确需求、KB 空白无法提供上下文
-- **下游**：tech-review
 
 ### tech-review
 - **触发**：存在待审技术方案

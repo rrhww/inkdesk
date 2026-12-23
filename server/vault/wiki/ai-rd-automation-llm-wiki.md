@@ -39,4 +39,3 @@ status: stable
 
 - AI 不能直接写 wiki，所有编译和 writeback 结果先成为 Review-first 提案，只有 owner 接受后才落入 wiki/
 - 知识在 write-time 合成（wiki），query-time 直接读结论
-- Skill 的 hard gate 在 tech-solution 写入前校验（frontmatter 与来源回链），失败阻塞写入

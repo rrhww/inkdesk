@@ -40,11 +40,6 @@ AI 不能直接写 wiki：所有编译和 writeback 结果先成为 Review-first
 
 默认 `wiki first, raw second`；外部网页证据不自动进 vault，必须通过 Review-first 流程。
 
-## 自研 DAG 引擎与 Claude 只读 Executor
-
-- DAG 引擎为纯内存 Kahn/BFS 调度，SSE 流式结果，不依赖任务表或数据库
-- Claude 只读 Executor 使用 safe mode，禁用 CLAUDE.md / Skills / Hooks / Plugins / MCP / Commands
-- PreToolUse Policy 独立于用户权限设置执行，防止 allow 规则绕过 Harness
 
 ## 当前明确不做
 

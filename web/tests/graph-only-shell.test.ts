@@ -9,9 +9,8 @@ test("knowledge board, health, tasks, and the read-only run inspector are the ac
   }
   assert.equal(existsSync(join(process.cwd(), "app", "app", "health")), true);
   assert.equal(existsSync(join(process.cwd(), "app", "app", "tasks")), true);
-  assert.equal(existsSync(join(process.cwd(), "app", "app", "runs", "[runId]", "page.tsx")), true);
   const appPage = readFileSync(join(process.cwd(), "app", "app", "page.tsx"), "utf8");
   const appLayout = readFileSync(join(process.cwd(), "app", "app", "layout.tsx"), "utf8");
   assert.match(appPage, /redirect\("\/app\/wiki"\)/);
-  assert.doesNotMatch(appLayout, /AppChrome|getResearchDashboard|getDevRuns/);
+  assert.doesNotMatch(appLayout, /AppChrome|getResearchDashboard/);
 });
